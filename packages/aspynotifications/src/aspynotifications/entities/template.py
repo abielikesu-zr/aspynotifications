@@ -28,6 +28,13 @@ class SlackTemplate(BaseModel):
     )
 
 
+class BasecampTemplate(BaseModel):
+    content: TemplateSource | None = Field(
+        default=None,
+        description="Basecamp Campfire HTML content template",
+    )
+
+
 class VSCodeTemplate(BaseModel):
     """Templates rendered into the payload consumed by the VS Code relay."""
 
@@ -50,6 +57,10 @@ class Template(BaseModel):
     slack: SlackTemplate | None = Field(
         default=None,
         description="Slack template representations",
+    )
+    basecamp: BasecampTemplate | None = Field(
+        default=None,
+        description="Basecamp template representations",
     )
     vscode: VSCodeTemplate | None = Field(
         default=None,

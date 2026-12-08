@@ -1,8 +1,10 @@
 from typing import Any
 
+import structlog
 from aspyadapters.adapters.http_client import AspyHttpClient
 from aspyplugs.registry import register_plugin
 
+from aspynotifications.config.destination_config import SlackChannelDestinationConfig
 from aspynotifications.entities.delivery_result import DeliveryResult
 from aspynotifications.entities.destination import Destination
 from aspynotifications.entities.notification_provider import (
@@ -12,6 +14,8 @@ from aspynotifications.entities.notification_provider import (
 from aspynotifications.ports.notification_provider_sender import (
     INotificationProviderSender,
 )
+
+logger = structlog.get_logger(__name__)
 
 
 @register_plugin("notification_sender", "SLACK")
@@ -31,13 +35,28 @@ class SlackNotificationSender(INotificationProviderSender):
         if not isinstance(provider_config, SlackProvider):
             raise TypeError("SlackNotificationSender requires a SlackProvider")
 
+        dest_config = destination.config
+        if not isinstance(dest_config, SlackChannelDestinationConfig):
+            raise TypeError(
+                "SlackNotificationSender requires a SlackChannelDestinationConfig"
+            )
+
+        webhook_url = dest_config.webhook_url
+        if not webhook_url:
+            raise ValueError(
+                "No Slack webhook_url configured on destination or provider"
+            )
+
         response = await self._http.post(
-            provider_config.config.webhook_url,
-            headers={"Content-Type": "application/json"},
+            webhook_url,
+            headers={
+                "Content-Type": "application/json",
+                "User-Agent": provider_config.config.user_agent,
+            },
             payload=message,
         )
 
-        print(
+        logger.debug(
             f"Slack accepted the message for provider {provider.name}: "
             f"HTTP {response.status_code}."
         )

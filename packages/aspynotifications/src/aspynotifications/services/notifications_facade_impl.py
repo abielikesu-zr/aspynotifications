@@ -2,7 +2,6 @@ from typing import Any
 
 import structlog
 from aspyevents_dtos.cloud_event_dto import CloudEventDTO
-from aspynotifications.entities.destination import Destination
 from aspynotifications_dtos.exceptions import ResourceAlreadyExistsError
 from aspynotifications_dtos.notifications_dtos import (
     ActivateNotificationPolicyRequest,
@@ -30,6 +29,7 @@ from pydantic import TypeAdapter
 
 from aspynotifications.config.destination_config import DestinationConfig
 from aspynotifications.config.notification_facade_config import NotificationFacadeConfig
+from aspynotifications.entities.destination import Destination
 from aspynotifications.entities.exceptions import (
     DestinationAlreadyExistsError,
     DestinationProviderTemplateAlreadyExistsError,
@@ -413,10 +413,12 @@ class NotificationsFacadeImpl(NotificationsFacade):
         request: CreateNotificationProviderRequest,
     ) -> NotificationProviderDTO:
         try:
-            provider = await self._notification_provider_service.create_notification_provider(
-                name=request.name,
-                provider_type=request.provider.type,
-                config=request.provider.config.model_dump(),
+            provider = (
+                await self._notification_provider_service.create_notification_provider(
+                    name=request.name,
+                    provider_type=request.provider.type,
+                    config=request.provider.config.model_dump(),
+                )
             )
         except NotificationProviderAlreadyExistsError as exc:
             raise ResourceAlreadyExistsError(str(exc)) from exc
@@ -427,9 +429,11 @@ class NotificationsFacadeImpl(NotificationsFacade):
         self,
         request: UpdateNotificationProviderRequest,
     ) -> NotificationProviderDTO:
-        provider = await self._notification_provider_service.update_notification_provider(
-            provider_id=request.id,
-            provider_type=request.provider.type,
-            config=request.provider.config.model_dump(),
+        provider = (
+            await self._notification_provider_service.update_notification_provider(
+                provider_id=request.id,
+                provider_type=request.provider.type,
+                config=request.provider.config.model_dump(),
+            )
         )
         return NotificationProviderDTO.model_validate(provider.model_dump())

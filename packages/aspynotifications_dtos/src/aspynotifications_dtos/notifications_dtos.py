@@ -83,6 +83,12 @@ class SlackTemplateDTO(BaseModel):
     blocks: TemplateSourceDTO | None = None
 
 
+class BasecampTemplateDTO(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    content: TemplateSourceDTO | None = None
+
+
 class VSCodeTemplateDTO(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -97,6 +103,7 @@ class CreateTemplateRequest(BaseModel):
     name: str = Field(..., min_length=1)
     email: EmailTemplateDTO | None = None
     slack: SlackTemplateDTO | None = None
+    basecamp: BasecampTemplateDTO | None = None
     vscode: VSCodeTemplateDTO | None = None
     output_hole: BHoleTemplateDTO | None = None
 
@@ -122,6 +129,14 @@ class SlackChannelDestinationConfigDTO(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     type: Literal["slack_channel"] = "slack_channel"
+    webhook_url: str = Field(..., min_length=1)
+
+
+class BasecampCampfireDestinationConfigDTO(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["basecamp_campfire"] = "basecamp_campfire"
+    lines_url: str = Field(..., min_length=1)
 
 
 class VSCodeUserAudienceDTO(BaseModel):
@@ -160,6 +175,7 @@ class VSCodeDestinationConfigDTO(BaseModel):
 DestinationConfigDTO = Annotated[
     EmailDestinationConfigDTO
     | SlackChannelDestinationConfigDTO
+    | BasecampCampfireDestinationConfigDTO
     | VSCodeDestinationConfigDTO
     | OutputHoleDestinationConfigDTO,
     Field(discriminator="type"),
@@ -186,4 +202,10 @@ class UpdateDestinationRequest(BaseModel):
 
 class DestinationDTO(CreateDestinationRequest):
     id: str = Field(..., min_length=1)
-    type: Literal["email", "slack_channel", "vscode", "output_hole"]
+    type: Literal[
+        "email",
+        "slack_channel",
+        "basecamp_campfire",
+        "vscode",
+        "output_hole",
+    ]

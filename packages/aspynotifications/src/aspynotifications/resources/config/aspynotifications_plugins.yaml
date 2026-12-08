@@ -43,6 +43,12 @@ aspyplugs_static:
           eager: false
       - name: notification_sender
         adapters:
+        - type: BASECAMP
+          module: aspynotifications.adapters.notification_senders.basecamp_sender
+          eager: false
+        - type: BASECAMP
+          module: aspynotifications.adapters.notification_senders.basecamp_sender
+          eager: false
         - type: SHOLE
           module: aspynotifications.adapters.notification_senders.ohole_sender
           eager: false

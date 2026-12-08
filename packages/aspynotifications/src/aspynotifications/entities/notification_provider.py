@@ -47,7 +47,10 @@ class SlackProviderSettings(BaseModel):
     Configuration specific to the Slack notification provider.
     """
 
-    webhook_url: str = Field(..., description="Slack incoming webhook URL")
+    user_agent: str = Field(
+        default="AspyNotifications (notifications@zeroramp.com)",
+        description="User-Agent header required by slack identifying the client and contact",
+    )
 
 
 class SlackProvider(BaseModel):
@@ -81,6 +84,32 @@ class VSCodeProvider(BaseModel):
     )
 
 
+class BasecampProviderSettings(BaseModel):
+    """
+    Configuration specific to the Basecamp Campfire notification provider.
+    """
+
+    user_agent: str = Field(
+        default="AspyNotifications (notifications@zeroramp.com)",
+        description="User-Agent header required by Basecamp identifying the client and contact",
+    )
+
+
+class BasecampProvider(BaseModel):
+    """
+    Wrapper for Basecamp notification provider configuration.
+    """
+
+    type: Literal["BASECAMP"] = Field(
+        "BASECAMP",
+        description="Type of notification provider",
+    )
+    config: BasecampProviderSettings = Field(
+        ...,
+        description="Basecamp-specific configuration",
+    )
+
+
 class NotificationProvider(BaseModel):
     """
     Configured notification provider.
@@ -89,7 +118,13 @@ class NotificationProvider(BaseModel):
     id: str = Field(..., description="Unique provider identifier")
     name: str = Field(..., description="Provider name")
 
-    provider: ZeptoMailProvider | SlackProvider | VSCodeProvider | AHoleProvider = Field(
+    provider: (
+        ZeptoMailProvider
+        | SlackProvider
+        | VSCodeProvider
+        | AHoleProvider
+        | BasecampProvider
+    ) = Field(
         ...,
         discriminator="type",
         description="Notification provider configuration",

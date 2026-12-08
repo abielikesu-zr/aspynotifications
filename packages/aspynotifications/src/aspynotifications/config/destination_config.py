@@ -18,6 +18,20 @@ class SlackChannelDestinationConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     type: Literal["slack_channel"] = "slack_channel"
+    webhook_url: str = Field(
+        ..., min_length=1, description="Slack incoming webhook URL"
+    )
+
+
+class BasecampCampfireDestinationConfig(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["basecamp_campfire"] = "basecamp_campfire"
+    lines_url: str = Field(
+        ...,
+        min_length=1,
+        description="Basecamp Campfire chatbot lines integration URL",
+    )
 
 
 class VSCodeUserAudience(BaseModel):
@@ -56,12 +70,14 @@ class VSCodeDestinationConfig(BaseModel):
 DestinationType = Literal[
     "email",
     "slack_channel",
+    "basecamp_campfire",
     "vscode",
     "output_hole",
 ]
 DestinationConfig = Annotated[
     EmailDestinationConfig
     | SlackChannelDestinationConfig
+    | BasecampCampfireDestinationConfig
     | VSCodeDestinationConfig
     | OutputHoleDestinationConfig,
     Field(discriminator="type"),

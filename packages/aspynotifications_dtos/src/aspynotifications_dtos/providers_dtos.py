@@ -41,9 +41,10 @@ class ZeptoMailProviderDTO(BaseModel):
 class SlackProviderSettingsDTO(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    webhook_url: str = Field(
-        ...,
-        description="Slack incoming webhook URL",
+    user_agent: str = Field(
+        default="AspyNotifications (notifications@zeroramp.com)",
+        min_length=1,
+        description="User-Agent header",
     )
 
 
@@ -51,7 +52,30 @@ class SlackProviderDTO(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     type: Literal["SLACK"] = "SLACK"
-    config: SlackProviderSettingsDTO
+    config: SlackProviderSettingsDTO = Field(
+        default_factory=SlackProviderSettingsDTO,
+        description="Slack-specific configuration",
+    )
+
+
+class BasecampProviderSettingsDTO(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    user_agent: str = Field(
+        default="AspyNotifications (notifications@zeroramp.com)",
+        min_length=1,
+        description="User-Agent header required by Basecamp identifying the client and contact",
+    )
+
+
+class BasecampProviderDTO(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    type: Literal["BASECAMP"] = "BASECAMP"
+    config: BasecampProviderSettingsDTO = Field(
+        default_factory=BasecampProviderSettingsDTO,
+        description="Basecamp-specific configuration",
+    )
 
 
 class VSCodeProviderSettingsDTO(BaseModel):
@@ -68,7 +92,11 @@ class VSCodeProviderDTO(BaseModel):
 
 
 NotificationProviderConfigDTO = Annotated[
-    ZeptoMailProviderDTO | SlackProviderDTO | VSCodeProviderDTO | AHoleProviderDTO,
+    ZeptoMailProviderDTO
+    | SlackProviderDTO
+    | BasecampProviderDTO
+    | VSCodeProviderDTO
+    | AHoleProviderDTO,
     Field(discriminator="type"),
 ]
 
