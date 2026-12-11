@@ -1,0 +1,6 @@
+name: ingestion-started-slack-destination
+provider: slack-provider
+template: ingestion-started-slack-template
+config:
+  type: slack_channel
+  webhook_url: "https://example.invalid/004-ingestion-started-slack-destination"

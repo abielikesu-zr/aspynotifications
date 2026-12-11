@@ -1,0 +1,6 @@
+name: entity-slack-destination
+provider: slack-provider
+template: entity-created-slack-template
+config:
+  type: slack_channel
+  webhook_url: "{{ g_app_bootstrap_entity_slack_webhook_url }}"

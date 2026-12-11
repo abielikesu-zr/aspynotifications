@@ -1,0 +1,6 @@
+name: bot-installed-slack-destination
+provider: slack-provider
+template: bot-installed-slack-template
+config:
+  type: slack_channel
+  webhook_url: "https://example.invalid/003-bot-installed-slack-destination"

@@ -1,0 +1,6 @@
+name: ingestion-started-slack-destination
+provider: slack-provider
+template: ingestion-started-slack-template
+config:
+  type: slack_channel
+  webhook_url: "{{ g_app_bootstrap_ingestion_started_slack_webhook_url }}"

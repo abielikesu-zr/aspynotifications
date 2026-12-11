@@ -8,6 +8,9 @@ pip install --extra-index-url https://repo.ascloud.io/aspy/prod/simple/  aspynot
 chmod u+x "$PWD/bootstrap/001-init/apply.sh"
 sed -i 's/\r$//' "$PWD/bootstrap/001-init/apply.sh"
 
+chmod u+x "$PWD/bootstrap/002/apply.sh"
+sed -i 's/\r$//' "$PWD/bootstrap/002/apply.sh"
+
 notifications-worker bootstrap --app-id aspynotifications_worker
 
 rm -rf bootstrap

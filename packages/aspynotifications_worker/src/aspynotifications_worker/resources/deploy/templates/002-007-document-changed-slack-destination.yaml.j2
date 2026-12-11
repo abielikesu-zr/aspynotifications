@@ -1,0 +1,6 @@
+name: document-changed-slack-destination
+provider: slack-provider
+template: document-changed-slack-template
+config:
+  type: slack_channel
+  webhook_url: "{{ g_app_bootstrap_document_changed_slack_webhook_url }}"

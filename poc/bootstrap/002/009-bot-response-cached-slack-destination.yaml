@@ -1,0 +1,6 @@
+name: bot-response-cached-slack-destination
+provider: slack-provider
+template: bot-response-cached-slack-template
+config:
+  type: slack_channel
+  webhook_url: "https://example.invalid/009-bot-response-cached-slack-destination"

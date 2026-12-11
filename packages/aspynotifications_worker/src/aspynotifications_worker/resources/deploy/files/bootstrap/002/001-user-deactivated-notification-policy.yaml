@@ -1,0 +1,4 @@
+name: user-deactivated-notification-policy
+subject: user.deactivated
+destinations:
+- entity-slack-destination

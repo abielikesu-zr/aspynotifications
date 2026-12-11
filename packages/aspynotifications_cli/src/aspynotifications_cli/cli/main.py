@@ -67,6 +67,9 @@ from aspynotifications_cli.cli.update_slack_provider_handler import (
 from aspynotifications_cli.cli.update_zeptomail_provider_handler import (
     update_zeptomail_provider_handler,
 )
+from aspynotifications_cli.cli.update_slack_channel_destination_by_name_handler import (
+    update_slack_channel_destination_by_name_handler,
+)
 from aspynotifications_cli.cli.update_slack_channel_destination_handler import (
     update_slack_channel_destination_handler,
 )
@@ -653,12 +656,14 @@ def update_email_destination(
 @click.option("--id", "destination_id", required=True)
 @click.option("--provider", required=True)
 @click.option("--template", required=True)
+@click.option("--webhook-url", help="Slack incoming webhook URL.")
 @click.option("--config-file", "-c", type=click.Path(path_type=Path), multiple=True)
 @common_logging_options
 def update_slack_channel_destination(
     destination_id: str,
     provider: str,
     template: str,
+    webhook_url: str | None,
     output_format: str,
     verbose: int,
     quiet: int,
@@ -671,6 +676,34 @@ def update_slack_channel_destination(
             destination_id=destination_id,
             provider=provider,
             template=template,
+            webhook_url=webhook_url,
+            output_format=output_format,
+            config_files=[str(path) for path in config_file] if config_file else None,
+        )
+    )
+
+
+@click.command("update-slack-channel-destination-by-name")
+@click.option(
+    "--from-file",
+    "file_path",
+    type=click.Path(exists=True, dir_okay=False),
+    required=True,
+)
+@click.option("--config-file", "-c", type=click.Path(path_type=Path), multiple=True)
+@common_logging_options
+def update_slack_channel_destination_by_name(
+    file_path: str,
+    config_file: tuple[Path, ...],
+    output_format: str,
+    verbose: int,
+    quiet: int,
+    log_format: str,
+) -> None:
+    bootstrap_logging(verbose=verbose, log_format=log_format, quiet=quiet)
+    asyncio.run(
+        update_slack_channel_destination_by_name_handler(
+            file_path=file_path,
             output_format=output_format,
             config_files=[str(path) for path in config_file] if config_file else None,
         )
@@ -903,6 +936,7 @@ cli.add_command(create_vscode_destination)
 cli.add_command(create_output_hole_destination)
 cli.add_command(update_email_destination)
 cli.add_command(update_slack_channel_destination)
+cli.add_command(update_slack_channel_destination_by_name)
 cli.add_command(update_vscode_destination)
 cli.add_command(update_output_hole_destination)
 cli.add_command(create_policy)

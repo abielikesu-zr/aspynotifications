@@ -1,0 +1,6 @@
+name: ci-slack-destination
+provider: slack-provider
+template: ci-slack-template
+config:
+  type: slack_channel
+  webhook_url: "https://example.invalid/010-ci-slack-destination"

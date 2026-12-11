@@ -19,6 +19,7 @@ async def update_slack_channel_destination_handler(
     template: str,
     output_format: str,
     config_files: list[str] | None = None,
+    webhook_url: str | None = None,
 ) -> None:
     log = logger.bind(function="update_slack_channel_destination_handler")
 
@@ -29,7 +30,7 @@ async def update_slack_channel_destination_handler(
             id=destination_id,
             provider=provider,
             template=template,
-            config=SlackChannelDestinationConfigDTO(),
+            config=SlackChannelDestinationConfigDTO(webhook_url=webhook_url),
         )
     )
     data = result.model_dump(mode="json")

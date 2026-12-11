@@ -1,0 +1,6 @@
+name: document-changed-slack-destination
+provider: slack-provider
+template: document-changed-slack-template
+config:
+  type: slack_channel
+  webhook_url: "https://example.invalid/007-document-changed-slack-destination"
