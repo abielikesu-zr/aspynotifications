@@ -16,6 +16,9 @@ from aspynotifications_cli.cli.create_output_hole_destination_handler import (
 from aspynotifications_cli.cli.create_slack_channel_destination_handler import (
     create_slack_channel_destination_handler,
 )
+from aspynotifications_cli.cli.create_basecamp_campfire_destination_handler import (
+    create_basecamp_campfire_destination_handler,
+)
 from aspynotifications_cli.cli.create_notification_policy_handler import (
     create_notification_policy_handler,
 )
@@ -24,6 +27,9 @@ from aspynotifications_cli.cli.create_shole_provider_handler import (
 )
 from aspynotifications_cli.cli.create_slack_provider_handler import (
     create_slack_provider_handler,
+)
+from aspynotifications_cli.cli.create_basecamp_provider_handler import (
+    create_basecamp_provider_handler,
 )
 from aspynotifications_cli.cli.create_vscode_destination_handler import (
     create_vscode_destination_handler,
@@ -171,6 +177,36 @@ def create_slack_provider(
     bootstrap_logging(verbose=verbose, log_format=log_format, quiet=quiet)
     _run_create(
         create_slack_provider_handler(
+            file_path=file_path,
+            output_format=output_format,
+            config_files=[str(path) for path in config_file] if config_file else None,
+        ),
+        skip_if_exists=skip_if_exists,
+    )
+
+
+@click.command("create-basecamp-provider")
+@click.option(
+    "--from-file",
+    "file_path",
+    type=click.Path(exists=True, dir_okay=False),
+    required=True,
+)
+@click.option("--config-file", "-c", type=click.Path(path_type=Path), multiple=True)
+@click.option("--skip-if-exists", is_flag=True)
+@common_logging_options
+def create_basecamp_provider(
+    file_path: str,
+    skip_if_exists: bool,
+    config_file: tuple[Path, ...],
+    output_format: str,
+    verbose: int,
+    quiet: int,
+    log_format: str,
+) -> None:
+    bootstrap_logging(verbose=verbose, log_format=log_format, quiet=quiet)
+    _run_create(
+        create_basecamp_provider_handler(
             file_path=file_path,
             output_format=output_format,
             config_files=[str(path) for path in config_file] if config_file else None,
@@ -556,6 +592,31 @@ def create_slack_channel_destination(
     )
 
 
+@click.command("create-basecamp-campfire-destination")
+@click.option("--from-file", "file_path", type=click.Path(exists=True, dir_okay=False), required=True)
+@click.option("--config-file", "-c", type=click.Path(path_type=Path), multiple=True)
+@click.option("--skip-if-exists", is_flag=True)
+@common_logging_options
+def create_basecamp_campfire_destination(
+    file_path: str,
+    skip_if_exists: bool,
+    output_format: str,
+    verbose: int,
+    quiet: int,
+    log_format: str,
+    config_file: tuple[Path, ...],
+) -> None:
+    bootstrap_logging(verbose=verbose, log_format=log_format, quiet=quiet)
+    _run_create(
+        create_basecamp_campfire_destination_handler(
+            file_path=file_path,
+            output_format=output_format,
+            config_files=[str(path) for path in config_file] if config_file else None,
+        ),
+        skip_if_exists=skip_if_exists,
+    )
+
+
 @click.command("create-vscode-destination")
 @click.option("--name", required=True)
 @click.option("--provider", required=True)
@@ -919,6 +980,7 @@ def deactivate_policy(
 
 
 cli.add_command(create_slack_provider)
+cli.add_command(create_basecamp_provider)
 cli.add_command(create_vscode_provider)
 cli.add_command(create_vscode_template)
 cli.add_command(create_zeptomail_provider)
@@ -932,6 +994,7 @@ cli.add_command(create_template)
 cli.add_command(update_template)
 cli.add_command(create_email_destination)
 cli.add_command(create_slack_channel_destination)
+cli.add_command(create_basecamp_campfire_destination)
 cli.add_command(create_vscode_destination)
 cli.add_command(create_output_hole_destination)
 cli.add_command(update_email_destination)
