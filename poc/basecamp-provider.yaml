@@ -1,0 +1,4 @@
+name: basecamp-test-provider
+provider:
+  type: BASECAMP
+  config: {}

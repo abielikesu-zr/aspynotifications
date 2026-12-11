@@ -1,0 +1,6 @@
+name: basecamp-test-destination
+provider: basecamp-test-provider
+template: basecamp-test-template
+config:
+  type: basecamp_campfire
+  lines_url: https://example.invalid/campfire/lines

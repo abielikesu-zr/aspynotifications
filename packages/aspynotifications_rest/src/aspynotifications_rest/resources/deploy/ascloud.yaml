@@ -39,10 +39,18 @@ templates:
     dest: /opt/apps/aspynotifications_rest/config/aspytracing.yaml
     permissions: "0600"
 
+  - src: aspyflags.yaml.j2
+    dest: /opt/apps/aspynotifications_rest/config/aspyflags.yaml
+    permissions: "0600"
+
+  - src: app_context.yaml.j2
+    dest: /opt/apps/aspynotifications_rest/config/app_context.yaml
+    permissions: "0600"
+
   - src: python_service.env.j2
     dest: /opt/apps/aspynotifications_rest/config/aspynotifications_rest.env
     permissions: "0600"
-    
+
   - src: python_service.system.j2
     dest: /etc/systemd/system/aspynotifications_rest.service
     owner: root

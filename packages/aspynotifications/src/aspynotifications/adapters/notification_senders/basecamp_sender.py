@@ -62,8 +62,9 @@ class BasecampNotificationSender(INotificationProviderSender):
         )
 
         logger.debug(
-            f"Basecamp accepted the message for provider {provider.name}: "
-            f"HTTP {response.status_code}."
+            "basecamp_message_accepted",
+            provider_name=provider.name,
+            status_code=response.status_code,
         )
         return DeliveryResult(
             status="accepted",

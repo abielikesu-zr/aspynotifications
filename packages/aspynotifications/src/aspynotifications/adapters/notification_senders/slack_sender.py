@@ -57,8 +57,9 @@ class SlackNotificationSender(INotificationProviderSender):
         )
 
         logger.debug(
-            f"Slack accepted the message for provider {provider.name}: "
-            f"HTTP {response.status_code}."
+            "slack_message_accepted",
+            provider_name=provider.name,
+            status_code=response.status_code,
         )
         return DeliveryResult(
             status="accepted",

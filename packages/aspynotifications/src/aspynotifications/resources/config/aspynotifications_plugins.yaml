@@ -29,6 +29,9 @@ aspyplugs_static:
           eager: false
       - name: notification_renderer
         adapters:
+        - type: basecamp_campfire
+          module: aspynotifications.adapters.notify_renderer_basecamp
+          eager: false
         - type: email
           module: aspynotifications.adapters.notify_renderer_email
           eager: false
