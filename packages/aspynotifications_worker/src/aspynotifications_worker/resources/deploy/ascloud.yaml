@@ -49,6 +49,42 @@ templates:
     dest: /opt/apps/aspynotifications_worker/bootstrap/001-init/001-slack-provider.yaml
     permissions: "0600"
 
+  - src: 002-002-entity-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/002-entity-slack-destination.yaml
+    permissions: "0600"
+
+  - src: 002-003-bot-installed-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/003-bot-installed-slack-destination.yaml
+    permissions: "0600"
+
+  - src: 002-004-ingestion-started-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/004-ingestion-started-slack-destination.yaml
+    permissions: "0600"
+
+  - src: 002-005-ingestion-completed-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/005-ingestion-completed-slack-destination.yaml
+    permissions: "0600"
+
+  - src: 002-006-ingestion-failed-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/006-ingestion-failed-slack-destination.yaml
+    permissions: "0600"
+
+  - src: 002-007-document-changed-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/007-document-changed-slack-destination.yaml
+    permissions: "0600"
+
+  - src: 002-008-bot-response-cache-invalidated-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/008-bot-response-cache-invalidated-slack-destination.yaml
+    permissions: "0600"
+
+  - src: 002-009-bot-response-cached-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/009-bot-response-cached-slack-destination.yaml
+    permissions: "0600"
+
+  - src: 002-010-ci-slack-destination.yaml.j2
+    dest: /opt/apps/aspynotifications_worker/bootstrap/002/010-ci-slack-destination.yaml
+    permissions: "0600"
+
   - src: aspynotifications.yaml.j2
     dest: /opt/apps/aspynotifications_worker/config/aspynotifications.yaml
     permissions: "0600"
