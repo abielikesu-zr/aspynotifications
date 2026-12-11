@@ -18,8 +18,8 @@ class SlackChannelDestinationConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     type: Literal["slack_channel"] = "slack_channel"
-    webhook_url: str = Field(
-        ..., min_length=1, description="Slack incoming webhook URL"
+    webhook_url: str | None = Field(
+        default=None, min_length=1, description="Slack incoming webhook URL"
     )
 
 

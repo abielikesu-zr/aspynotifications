@@ -46,6 +46,9 @@ class SlackProviderSettingsDTO(BaseModel):
         min_length=1,
         description="User-Agent header",
     )
+    webhook_url: str | None = Field(
+        default=None, min_length=1, description="Slack incoming webhook URL"
+    )
 
 
 class SlackProviderDTO(BaseModel):

@@ -51,6 +51,9 @@ class SlackProviderSettings(BaseModel):
         default="AspyNotifications (notifications@zeroramp.com)",
         description="User-Agent header required by slack identifying the client and contact",
     )
+    webhook_url: str | None = Field(
+        default=None, min_length=1, description="Slack incoming webhook URL"
+    )
 
 
 class SlackProvider(BaseModel):
