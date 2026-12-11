@@ -42,3 +42,9 @@ notify update-slack-channel-destination-by-name \
 notify update-slack-channel-destination-by-name \
   --from-file 010-ci-slack-destination.yaml \
   --config-file "$NOTIFICATIONS_CONFIG_PATH"
+
+notify create-basecamp-provider \
+  --from-file 011-basecamp-provider.yaml \
+  --output-format json \
+  --skip-if-exists \
+  --config-file "$NOTIFICATIONS_CONFIG_PATH"

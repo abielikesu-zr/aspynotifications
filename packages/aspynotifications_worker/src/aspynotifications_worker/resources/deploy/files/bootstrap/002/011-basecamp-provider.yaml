@@ -1,0 +1,4 @@
+name: basecamp-provider
+provider:
+  type: BASECAMP
+  config: {}
